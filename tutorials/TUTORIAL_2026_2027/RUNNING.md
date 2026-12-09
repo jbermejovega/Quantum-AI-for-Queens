@@ -4,7 +4,7 @@
 
 Use Python 3.11 or 3.12. If you already have a working environment, keep it.
 
-From the repository root, with [uv](https://docs.astral.sh/uv/getting-started/installation/) installed:
+Download the repository using GitHub's Code → Download ZIP, or clone it with Git. Extract the ZIP and open a terminal in the extracted repository root. From that directory, with [uv](https://docs.astral.sh/uv/getting-started/installation/) installed:
 
 ```bash
 uv venv --python 3.12 .venv
@@ -16,7 +16,7 @@ Alternatively, create a Python environment using VS Code or conda, activate it, 
 
 ## 2. Run the starter experiment
 
-Run the import cell and the starter cells in order. Skip the installation cell if the environment already contains the packages. Do not run all advanced experiments at once.
+Run the import cell and the starter cells in order. Skip the installation cell if the environment already contains the packages. Stop after the starter kernel comparison for the basic homework. The data/ and figures/ folders are created in the kernel working directory printed by the starter. GitHub's notebook preview does not execute Python.
 
 | Profile | Spins | Fields | Maximum bond dimensions |
 | --- | ---: | --- | --- |
