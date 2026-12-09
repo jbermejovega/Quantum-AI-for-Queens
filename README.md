@@ -56,6 +56,8 @@ Use your existing GitHub repository to document the work. Follow the official co
 
 ## Tutorial guide
 
+For the physical background, read the [Ising lecture notes](tutorials/TUTORIAL_2026_2027/notes_ising.pdf). The TFIM and its critical behaviour are discussed in Refs. [1–2]; tensor-network representations and DMRG in Refs. [3–5]. Quimb provides the implementation [8]. Ising models also arise in combinatorial optimization [9].
+
 The tutorial explains how to carry out the homework. Use the sections that support your chosen experiment.
 
 | Concept | Role in the simulation |
@@ -90,6 +92,8 @@ Run the notebook's installation and import cells in your chosen kernel. Execute 
 
 ### Experiment map
 
+The entanglement and critical-scaling experiments draw on Refs. [6–7]. The optional synthetic SVD benchmark uses JAX [10].
+
 All section numbers refer to the [Quimb notebook](tutorials/TUTORIAL_2026_2027/Quimb_DMRG_MPS_TFIM.ipynb).
 
 | Section | Experiment | Parameter to explore | Result to interpret |
@@ -115,18 +119,21 @@ If a calculation fails, record the error and explain any workaround. Older Quimb
 
 ## References
 
-### Lecture notes
+The following literature supports the physical models, tensor-network methods and numerical implementations used in the tutorials.
 
-- [Ising model notes](tutorials/TUTORIAL_2026_2027/notes_ising.pdf)
-
-### Research papers
-
-- [Recursive QAOA — arXiv:2211.15832v2](tutorials/TUTORIAL_2026_2027/bibliography/2211.15832v2.pdf)
-- [Renormalization group and Monte Carlo — arXiv:2401.04811v1](tutorials/TUTORIAL_2026_2027/bibliography/2401.04811v1.pdf)
-- [Modified recursive QAOA — arXiv:2408.13207v2](tutorials/TUTORIAL_2026_2027/bibliography/2408.13207v2.pdf)
-
-[Browse the bibliography folder](tutorials/TUTORIAL_2026_2027/bibliography/).
+1. P. Pfeuty, “The one-dimensional Ising model with a transverse field,” *Annals of Physics* **57**, 79–90 (1970).
+2. S. Sachdev, *Quantum Phase Transitions*, 2nd ed. (Cambridge University Press, 2011).
+3. R. Orús, “A practical introduction to tensor networks: Matrix product states and projected entangled pair states,” *Annals of Physics* **349**, 117–158 (2014). [arXiv:1306.2164](https://arxiv.org/abs/1306.2164).
+4. S. R. White, “Density matrix formulation for quantum renormalization groups,” *Physical Review Letters* **69**, 2863–2866 (1992). [DOI](https://doi.org/10.1103/PhysRevLett.69.2863).
+5. U. Schollwöck, “The density-matrix renormalization group,” *Reviews of Modern Physics* **77**, 259–315 (2005). [arXiv:cond-mat/0409292](https://arxiv.org/abs/cond-mat/0409292).
+6. J. Eisert, M. Cramer, and M. B. Plenio, “Area laws for the entanglement entropy,” *Reviews of Modern Physics* **82**, 277–306 (2010). [arXiv:0808.3773](https://arxiv.org/abs/0808.3773).
+7. P. Calabrese and J. Cardy, “Entanglement entropy and conformal field theory,” *Journal of Physics A: Mathematical and Theoretical* **42**, 504005 (2009). [arXiv:0905.4013](https://arxiv.org/abs/0905.4013).
+8. J. Gray, *Quimb: documentation*. [Software documentation](https://quimb.readthedocs.io/en/latest/).
+9. A. Lucas, “Ising formulations of many NP problems” (2014). [arXiv:1302.5843](https://arxiv.org/abs/1302.5843).
+10. The JAX Authors, *JAX documentation*. [Software documentation](https://docs.jax.dev/en/latest/).
 
 ## Other course tutorials
+
+[Browse the existing research-paper collection](tutorials/TUTORIAL_2026_2027/bibliography/) for further reading on related optimization methods.
 
 [Browse the tutorial index](tutorials/README.md) for the existing Ising, HHL and quantum data-fitting examples. Their authorship and existing licence notices remain applicable.
