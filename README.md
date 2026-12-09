@@ -36,6 +36,8 @@ Submit a link to your GitHub repository containing a scientific report in **code
 
 ## Supplementary learning materials
 
+- Report examples: [N-body simulation](https://github.com/jbermejovega/2526_Computacional/blob/main/voluntario1/Voluntario_1.ipynb) · [Hopfield network](https://github.com/jbermejovega/2526_Computacional/blob/main/voluntario2/Voluntario2.ipynb) (in Spanish).
+
 - [Scientific software development — Python, Git, VS Code and Jupyter](supplement/DEVELOPMENT_GUIDE.md)
 - [Scientific foundations and references](supplement/SCIENTIFIC_FOUNDATIONS.md)
 - [Ising lecture notes](tutorials/TUTORIAL_2026_2027/notes_ising.pdf)
