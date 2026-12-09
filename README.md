@@ -16,7 +16,7 @@ Uso para estudiantes y autoaprendizaje: Se autoriza la consulta, descarga y ejec
   - [3. Run and understand the existing experiment](#3-run-and-understand-the-existing-experiment)
     - [3.1 Run the relevant cells](#31-run-the-relevant-cells)
     - [3.2 Quimb: interpret the experiments](#32-quimb-interpret-the-experiments)
-    - [3.3 VQE: interpret the experiments](#33-vqe-interpret-the-experiments)
+    - [3.3 Optional VQE: interpret the experiments](#33-optional-vqe-interpret-the-experiments)
   - [4. Explore and interpret](#4-explore-and-interpret)
     - [4.1 Change an existing parameter](#41-change-an-existing-parameter)
     - [4.2 Explain the result](#42-explain-the-result)
@@ -26,7 +26,7 @@ Uso para estudiantes y autoaprendizaje: Se autoriza la consulta, descarga y ejec
     - [5.2 If a cell fails](#52-if-a-cell-fails)
   - [6. Practical problems and assessment](#6-practical-problems-and-assessment)
     - [6.1 Problem A — Explore the Ising model with Quimb](#61-problem-a--explore-the-ising-model-with-quimb)
-    - [6.2 Problem B — Explore the Ising model with VQE](#62-problem-b--explore-the-ising-model-with-vqe)
+    - [6.2 Optional Problem B — Explore the Ising model with VQE](#62-optional-problem-b--explore-the-ising-model-with-vqe)
     - [6.3 Assessment criteria](#63-assessment-criteria)
   - [7. Submission and support](#7-submission-and-support)
 - [Bibliography and learning resources](#bibliography-and-learning-resources)
@@ -46,10 +46,10 @@ This guide supports classroom teaching, practical sessions and independent study
 
 ### 1. Find your experiment
 
-Both notebooks study the transverse-field Ising model (B1.1–B1.3). Continue with the notebook and GitHub repository you are already working with. This walkthrough explains the existing practical; it introduces no new assignment or requirements.
+Quimb is sufficient for the practical. VQE was mentioned in class but was not covered in detail; it is optional further study. If you have already chosen VQE, you may continue with that work. Both notebooks study the transverse-field Ising model (B1.1–B1.3). Continue with the notebook and GitHub repository you are already working with. This walkthrough explains the existing practical; it introduces no new assignment or requirements.
 
 - **[Quimb: DMRG, matrix product states and transverse-field Ising](tutorials/TUTORIAL_2026_2027/Quimb_DMRG_MPS_TFIM.ipynb)** — study physical properties using tensor networks.
-- **[Variational Quantum Eigensolver: transverse-field Ising](tutorials/TUTORIAL_2026_2027/VQE_TFIM.ipynb)** — approximate ground-state energy using parameterized circuits.
+- **[Variational Quantum Eigensolver: transverse-field Ising](tutorials/TUTORIAL_2026_2027/VQE_TFIM.ipynb)** — optional further study: approximate ground-state energy using parameterized circuits.
 
 ### 2. Prepare and open Jupyter
 
@@ -95,7 +95,7 @@ Read the explanations and execute the relevant code cells in order, including th
 | Exact diagonalization | Numerical reference for small systems |
 | Benchmarks | Time required by different computational workloads |
 
-#### 3.3 VQE: interpret the experiments
+#### 3.3 Optional VQE: interpret the experiments
 
 | Experiment | What to observe |
 |---|---|
@@ -117,7 +117,7 @@ Examples already present in the notebooks:
 | Quimb | `L`, `L_size` | Number of spins |
 | Quimb | `j`, `j_int`, `bx` | Interaction and transverse field |
 | Quimb | `chi`, `bond_dims` | Bond dimension |
-| VQE | `L`, `h`, `nlayers` | System size, field and circuit layers |
+| VQE (optional) | `L`, `h`, `nlayers` | System size, field and circuit layers |
 
 One way to explore is to change one parameter, rerun the relevant calculation and compare the output. These are examples, not separate exercises.
 
@@ -155,7 +155,7 @@ Use the existing Quimb experiment you are working with. For example, vary the tr
 
 **Evidence of understanding:** identifiable parameters, numerical results or plots, and an explanation of what they show.
 
-#### 6.2 Problem B — Explore the Ising model with VQE
+#### 6.2 Optional Problem B — Explore the Ising model with VQE
 
 **Question:** How does a parameterized circuit approximate the ground-state energy?
 
