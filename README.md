@@ -57,7 +57,9 @@ Automata describe systems through states and transition rules. In cellular autom
 
 For spins $s_i$ taking values +1 or -1, a classical Ising energy is
 
-$$E(s)=-\sum_{i<j}J_{ij}s_is_j-\sum_i h_i s_i.$$
+$
+E(s)=-\sum_{i\lt j}J_{ij}s_is_j-\sum_i h_i s_i.
+$
 
 Choosing the couplings and fields can encode binary optimization problems [9]. The simple uniform chain used here is a benchmark, not a claim that every Ising problem is computationally hard.
 
@@ -65,7 +67,9 @@ Choosing the couplings and fields can encode binary optimization problems [9]. T
 
 Replacing binary spin variables with Pauli operators and introducing a transverse field gives, in a conventional ferromagnetic normalization,
 
-$$H=-J\sum_i Z_i Z_{i+1}-b\sum_i X_i.$$
+$
+H=-J\sum_i Z_i Z_{i+1}-b\sum_i X_i.
+$
 
 The noncommuting terms produce quantum fluctuations. The one-dimensional model has a well-understood quantum phase transition [1, 2]. The notebook uses the library's own spin normalization; its field parameter must not be identified with the coefficient in this equation without checking conventions.
 
@@ -81,7 +85,9 @@ This is a concrete analogue of choosing a feature dimension, matrix rank or neur
 
 DMRG optimizes MPS tensors to approximate the ground state by minimizing the Rayleigh quotient [4, 5]:
 
-$$\mathcal L(A;x)=\frac{\langle\psi(A)|H(x)|\psi(A)\rangle}{\langle\psi(A)|\psi(A)\rangle}.$$
+$
+\mathcal L(A;x)=\frac{\langle\psi(A)|H(x)|\psi(A)\rangle}{\langle\psi(A)|\psi(A)\rangle}.
+$
 
 Here x denotes the physical instance and A the adjustable tensors. DMRG uses local optimization and singular-value truncation; it is not supervised training. We use Quimb [8] to explore how representation capacity, correlations and computational effort interact. Regression in the notebook provides a separate example of fitting a model to numerical data.
 
