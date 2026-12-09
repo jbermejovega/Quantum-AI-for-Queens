@@ -5,22 +5,42 @@
 [2026] JJBV. Todos los derechos reservados.
 Uso para estudiantes y autoaprendizaje: Se autoriza la consulta, descarga y ejecución de estos materiales exclusivamente para el estudio personal y el aprendizaje individual. Uso docente e institucional: Queda prohibida la reproducción, distribución, comunicación pública, proyección sistemática en aula o incorporación sustancial de estos materiales (textos, figuras, presentaciones o notebooks) en asignaturas, cursos o programas impartidos por terceros sin licencia o autorización expresa por escrito del autor, fuera de los límites legales del derecho de cita. Contacto para licencias docentes: [jbermejovega@go.ugr.es].
 
-## Homework · 2026–2027
+## Quantum Machine Learning · QST CSIC Master · 2026–2027
 
-**Computational study of the transverse-field Ising model.** We will use Quimb, a Python library for quantum many-body simulations, to study how changing a physical or numerical parameter affects the system.
+This practical introduces tensor networks as a tool for modelling, optimization and numerical experimentation. We use the transverse-field Ising model (TFIM) and the density matrix renormalization group (DMRG) to explore the relationship between a physical model, its computational representation and the results we obtain.
 
-**Jupyter notebook:** [Ising model with Quimb — MPS and DMRG](tutorials/TUTORIAL_2026_2027/Quimb_DMRG_MPS_TFIM.ipynb) · Python code, explanations and numerical experiments.
+## Course map
 
-**What we will do**
+| What we want to do | Where to start |
+| --- | --- |
+| Complete the homework | [Homework](#homework) |
+| Understand the model and algorithm | [Tutorial guide](#tutorial-guide) |
+| Install and run the software | [Setup](#setup) |
+| Choose a simulation | [Experiment map](#experiment-map) |
+| Explain and document results | [Report guide](#report-guide) |
+| Explore variational circuits | [Optional VQE tutorial](#optional-vqe-tutorial) |
+| Read the theory | [References](#references) |
 
-1. Run an existing experiment in the notebook.
-2. Change a parameter, such as the transverse field or bond dimension.
-3. Compare and interpret the results.
-4. Document the experiment, results and interpretation in your GitHub repository.
+## Homework
 
-Quimb is sufficient. VQE is optional; continue with work already started.
+**Computational study of the transverse-field Ising model using MPS and DMRG.**
+
+Open the [Quimb homework notebook](tutorials/TUTORIAL_2026_2027/Quimb_DMRG_MPS_TFIM.ipynb). It contains the scientific explanations, executable simulations and plotting code.
+
+Choose an existing experiment and work through the following tasks:
+
+1. **Model:** identify the Hamiltonian, physical parameters and observable you want to study.
+2. **Compute and optimize:** run the relevant notebook cells to approximate the ground state using DMRG.
+3. **Explore:** change an existing physical or numerical parameter, rerun the calculation and compare with your initial result.
+4. **Plot and interpret:** use the existing plotting code to visualize the results. Explain what changes, what stays fixed and what the results mean physically or computationally.
+5. **Document:** record the experiment, parameters, results and interpretation in your GitHub repository.
+
+For example, Section 4 of the Quimb notebook varies the bond dimension at fixed field and chain length. Compare energy per site and entanglement entropy for different bond dimensions to investigate how representation capacity affects the approximation.
+
+Quimb is sufficient for this practical. VQE is an optional alternative or extension; you may continue with the experiment you have already chosen.
 
 ### Assessment
+
 
 | Criterion | What makes it observable |
 |---|---|
@@ -32,149 +52,68 @@ Quimb is sufficient. VQE is optional; continue with work already started.
 
 ### Submission
 
-For assessed coursework, use the existing course submission arrangements. The deadline and submission channel are not specified by this repository; consult the official course instructions. This guide does not set a new deadline. For independent study, no submission is required.
+Use your existing GitHub repository to document the work. Follow the official course instructions for the submission channel and deadline. Independent learners can use the materials without submitting work.
 
-## Contents · Independent learning
+## Tutorial guide
 
-The course is designed for independent work. The tutorial session has already taken place; no further tutorials are scheduled. Use the resources below when you need help. **These are learning materials, not additional homework.**
+The tutorial explains how to carry out the homework. Use the sections that support your chosen experiment.
 
-| I need help with… | Go to |
-|---|---|
-| Physics background or notebook choice | [Learning resources](#learning-resources) |
-| Installing Python libraries or opening Jupyter | [Setup](#setup) |
-| Understanding the code and plots | [Understanding the experiments](#understanding-the-experiments) |
-| Changing parameters or understanding kernels | [Exploring and interpreting results](#exploring-and-interpreting-results) |
-| Preparing my report or fixing errors | [Report and style guide](#report-and-style-guide) |
-| Further study with VQE | [Optional extension: VQE](#optional-extension-vqe) |
-| Reading and references | [Bibliography](#references) |
+| Concept | Role in the simulation |
+| --- | --- |
+| Hamiltonian | Defines the physical model and energy objective |
+| Matrix product operator (MPO) | Compact representation of the Hamiltonian |
+| Matrix product state (MPS) | Parameterized representation of the quantum state |
+| Bond dimension | Controls representation capacity |
+| DMRG | Optimizes the tensors to approximate the ground state |
+| Observables | Extract numerical information from the optimized state |
+| Plots | Make trends and comparisons visible |
 
-## Learning materials
-
-<details>
-<summary><strong>Learning bridge · notebooks, setup and experiments</strong></summary>
-
-### Learning resources
-
-Use these resources whenever you need background or help with the code. They are not a list of assessed tasks.
-
-- **[Quimb: DMRG, matrix product states and transverse-field Ising](tutorials/TUTORIAL_2026_2027/Quimb_DMRG_MPS_TFIM.ipynb)** — study physical properties using tensor networks.
-- **[Variational Quantum Eigensolver: transverse-field Ising](tutorials/TUTORIAL_2026_2027/VQE_TFIM.ipynb)** — optional further study: approximate ground-state energy using parameterized circuits.
+From a machine-learning perspective, the MPS tensors are adjustable parameters, the energy is the objective function and DMRG is the optimization procedure. This is variational optimization rather than supervised learning on labelled data. The computed observables can also serve as features for further analysis. The notebooks do not explicitly construct a contextual kernel.
 
 ### Setup
 
-#### 2.1 Download the materials
-
-If you already have the repository, skip this download.
+Download the repository if you do not already have it:
 
 ```bash
 git clone https://github.com/jbermejovega/Quantum-AI-for-Queens.git
 cd Quantum-AI-for-Queens
 ```
 
-#### 2.2 Prepare your Python environment
-
-Use a dedicated Python environment and install JupyterLab:
+In a dedicated Python environment, install JupyterLab and open the tutorial folder:
 
 ```bash
 python -m pip install jupyterlab
-```
-
-#### 2.3 Open the notebook
-
-```bash
 jupyter lab tutorials/TUTORIAL_2026_2027
 ```
 
-Read the notebook's installation and import cells. Starting JupyterLab does not install all scientific dependencies or certify successful execution. GPU acceleration is optional.
+Run the notebook's installation and import cells in your chosen kernel. Execute the cells of your experiment in order, including their dependencies. Start with smaller systems or bond dimensions if necessary. GPU acceleration is optional.
 
-### Understanding the experiments
+### Experiment map
 
-#### 3.1 Run the relevant cells
+All section numbers refer to the [Quimb notebook](tutorials/TUTORIAL_2026_2027/Quimb_DMRG_MPS_TFIM.ipynb).
 
-Read the explanations and execute the relevant code cells in order, including their dependencies. Start with the original parameters where practical. Larger calculations may take longer.
+| Section | Experiment | Parameter to explore | Result to interpret |
+| --- | --- | --- | --- |
+| 3 | Magnetization and critical behaviour | Field or chain length | Local expectation, reference comparison and fitted exponent |
+| 4 | Entanglement and convergence | Field, cut position or bond dimension | Entropy, central charge and energy per site |
+| 5 | Computational cost | Bond dimension | Elapsed time |
+| 6 | Spin correlations | Field or distance | Connected correlation and decay exponent |
+| 7 | Exact diagonalization (optional) | Chain length or field | Energy and timing for small systems |
+| 8 | Computational performance (optional) | Bond dimension or workload size | Timing of distinct numerical workloads |
 
-#### 3.2 Quimb: interpret the experiments
+When comparing results, check the Hamiltonian conventions, boundary conditions and observable definitions. The notebook explains the limitations of its analytical reference and distinguishes actual DMRG timings from synthetic SVD benchmarks.
 
-| Experiment | What to observe |
-|---|---|
-| Magnetization | Spin orientation as the field changes |
-| Entanglement entropy | Entanglement across a cut |
-| Bond dimension | Capacity of the tensor-network representation |
-| Correlations | Relationships between spins |
-| Exact diagonalization | Numerical reference for small systems |
-| Benchmarks | Time required by different computational workloads |
+### Report guide
 
-#### 3.3 Optional VQE: interpret the experiments
+A useful report explains the question, model, method, parameters, results and interpretation. Include the relevant code or notebook and figures in your existing repository. Record package versions and hardware where they matter, especially for timing comparisons. Equivalent repository layouts are fine.
 
-| Experiment | What to observe |
-|---|---|
-| Operators and circuit | Representation of the physical system |
-| VQE optimization | Approximation to ground-state energy |
-| Exact diagonalization and DMRG | Numerical reference methods |
-| Figures | Energy estimates and execution times |
+If a calculation fails, record the error and explain any workaround. Older Quimb notebook copies may contain a missing closing parenthesis in the legend call or a global contraction that exceeds NumPy's dimension limit. The current notebook contains the syntax correction and a local expectation implementation; the latter's numerical equivalence has not been independently verified.
 
-Check compatible Hamiltonian conventions and parameters before comparing energies.
+### Optional VQE tutorial
 
-### Exploring and interpreting results
-
-#### 4.1 Change an existing parameter
-
-Examples already present in the notebooks:
-
-| Notebook | Parameter | Meaning |
-|---|---|---|
-| Quimb | `L`, `L_size` | Number of spins |
-| Quimb | `j`, `j_int`, `bx` | Interaction and transverse field |
-| Quimb | `chi`, `bond_dims` | Bond dimension |
-| VQE (optional) | `L`, `h`, `nlayers` | System size, field and circuit layers |
-
-One way to explore is to change one parameter, rerun the relevant calculation and compare the output. These are examples, not separate exercises.
-
-#### 4.2 Explain the result
-
-What did you change? What happened to the numbers or plots? What does that mean physically or computationally? Discuss limitations or unexpected results where relevant.
-
-#### 4.3 Connect to machine learning
-
-States, tensor networks, circuits and observables provide different representations of physical systems. Such representations can support comparison and analysis. A kernel is a comparison function satisfying appropriate mathematical conditions. These notebooks do not explicitly construct a contextual kernel.
-
-</details>
-
-<details>
-<summary><strong>Report and style guide · documentation and troubleshooting</strong></summary>
-
-### Report and style guide
-
-#### Record the experiment
-
-Use your existing GitHub repository to explain the experiment, parameters, results and interpretation. Record relevant Python and package versions, hardware and execution times when reporting results.
-
-An illustrative repository layout is `README.md` plus your existing notebook or Python code and results. Equivalent layouts are fine.
-
-#### Debugging and reporting errors
-
-Record the error and any workaround you found. Explain why an alternative implementation should calculate the same quantity. You do not need to restart work already completed.
-
-**Known Quimb issues:** The legend call in cell 20 (index 19) needed a closing parenthesis before `plt.xticks`; this has been corrected in the current notebook. Older copies may still need the fix. In the local magnetization block (index 6), a reported workaround for the ndarray dimension error is `np.real(psi.local_expectation_canonical(Z_op, where=site_central, normalized=True))`. This workaround has been reported to run, but its numerical equivalence has not yet been independently verified.
-
-</details>
-
-<details>
-<summary><strong>Optional extension · VQE</strong></summary>
-
-### Optional extension: VQE
-
-**Question:** How does a parameterized circuit approximate the ground-state energy?
-
-Use the existing VQE experiment if this is your chosen route. Explore its parameters or existing numerical comparisons. When comparing energies, check that the physical parameters and Hamiltonian conventions agree.
-
-**Evidence of understanding:** identifiable circuit or experiment settings, energy results, and an interpretation of the approximation and its limitations.
-
-</details>
+[Variational Quantum Eigensolver — TFIM](tutorials/TUTORIAL_2026_2027/VQE_TFIM.ipynb) explores a parameterized quantum circuit as a ground-state representation. Compare energy estimates and optimization behaviour using the existing experiments. Match physical parameters and Hamiltonian conventions before comparing methods.
 
 ## References
-
-Background reading for the [main Ising notebook — MPS and DMRG](tutorials/TUTORIAL_2026_2027/Quimb_DMRG_MPS_TFIM.ipynb). These are not additional assessed tasks.
 
 ### Lecture notes
 
