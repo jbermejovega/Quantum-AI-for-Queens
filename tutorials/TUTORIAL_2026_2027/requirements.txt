@@ -1,0 +1,7 @@
+quimb
+numpy
+scipy
+matplotlib
+pandas
+jupyterlab
+ipykernel
