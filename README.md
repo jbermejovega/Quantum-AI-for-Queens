@@ -8,19 +8,40 @@
 
 ## Homework
 
-1. Open the notebook and run the installation and import cells.
-2. Choose one simulation. Identify the Hamiltonian, parameters and observable.
-3. Run the simulation to obtain a ground-state approximation.
-4. Change one parameter and repeat the calculation.
-5. Plot and compare the results.
-6. Explain what the results mean and identify relevant limitations.
-7. Document your experiment, code and results in your GitHub repository.
+Prepare one computational scientific report using the transverse-field Ising model. Use the notebook's numerical methods to investigate a parameterized family of problems.
 
-For a starting example, use the bond-dimension experiment in Section 4. Quimb is sufficient; VQE is optional. Follow the official course submission instructions.
+| Task | Activity | Evidence |
+| --- | --- | --- |
+| 1. Model | Fix the chain length and coupling; vary the transverse field. | Hamiltonian, parameters and scientific question. |
+| 2. Represent | Approximate ground states with DMRG; compare two bond dimensions at a fixed field. | Energy or observable comparison and explanation of MPS capacity. |
+| 3. Construct | Choose a feature map from states or observables and calculate a kernel. | Mathematical definition and executable code. |
+| 4. Analyse | Visualize the kernel matrix and relate its entries to the physical parameters. | Labelled figure and interpretation. |
+| 5. Validate | Compare with a classical reference, such as a Gaussian kernel on the field. | Comparison and justification of the reference. |
+| 6. Discuss | Explain the results, numerical limitations and implications for QML. | Evidence-based conclusions. |
 
-### Connection to the syllabus
+### Computational resources
 
-The exercise concerns six objectives: construct Ising instances, define a representation or feature map, construct and inspect a contextual or quantum kernel, analyse its matrix, compare with a classical reference, and critically discuss any gain. The simulations below the homework link support the first two objectives directly and provide background for the remaining ones. Kernel construction and matrix analysis are not implemented in the supplied notebook. Continue work already started under the course instructions.
+Start with 12–20 spins, three field values (e.g. 0.2, 0.5 and 0.8 in the notebook's convention), and maximum bond dimensions 4 and 8. These are suggestions; smaller systems are acceptable. Keep other parameters fixed when comparing results. Record convergence and reduce the calculation if it exceeds your available resources.
+
+A CPU is sufficient for the intended small experiment. Larger systems, finer parameter grids, critical exponent fits, VQE and performance benchmarks are optional extensions. A thorough investigation of scalability, accuracy and efficiency is valued when supported by evidence. Hardware access alone is not an assessment criterion.
+
+Continue any work already started with the original tutorials. Use the six tasks to organize your report; you do not need to restart or reproduce every simulation.
+
+### Kernel construction
+
+For a fixed list of observables, collect one feature vector per instance as a row of a NumPy array `X`. The linear kernel is `K = X @ X.T`. Alternatively, compare normalized states using squared overlaps. For a classical reference on the field array `b`, choose a positive width `sigma` and compute `np.exp(-(b[:, None] - b[None, :])**2 / (2*sigma**2))`. Plot the matrices with Matplotlib and explain the choice of features, scale and reference. The notebook supplies the state and observable calculations.
+
+### Software
+
+| Library | Purpose |
+| --- | --- |
+| NumPy | Arrays, numerical operations and kernels. |
+| Quimb | Quantum states, tensor networks and DMRG. |
+| SciPy | Numerical solvers and fitting. |
+| Matplotlib | Scientific figures. |
+| pandas | Optional benchmark tables and CSV export. |
+| Qibo | Optional exact diagonalization. |
+| JAX | Optional compiled numerical workloads on supported devices. |
 
 ## From artificial intelligence to quantum machine learning
 
@@ -68,7 +89,7 @@ Here x denotes the physical instance and A the adjustable tensors. DMRG uses loc
 
 At fixed chain length, varying the field generates a family of Ising instances. For each instance, DMRG produces an approximate state. A fixed list of observables gives a feature vector; its inner product with another feature vector defines a classical kernel. Alternatively, the squared overlap of normalized states in a common Hilbert space defines a quantum-state kernel [12].
 
-Both kernels are positive semidefinite Gram constructions. The existing notebook generates states and observables but does not explicitly construct a kernel matrix. A quantum-state kernel is not automatically a contextuality witness. The point of the exercise is to understand what the representation and its similarities reveal about the Ising problem, rather than duplicate the separate SVM classification exercise.
+Both kernels are positive semidefinite Gram constructions. A quantum-state kernel is not automatically a contextuality witness. The point of the exercise is to understand what the representation and its similarities reveal about the Ising problem, rather than duplicate the separate SVM classification exercise.
 
 ### What can quantum advantage mean?
 
@@ -78,18 +99,17 @@ These ideas motivate the subsequent course topics: PCA and clustering explore st
 
 ## Assessment
 
-
 | Criterion | What makes it observable |
 |---|---|
 | Correct formulation and implementation | The model, method and parameters are identifiable and the calculation is appropriate. |
-| Understanding of Ising and representations | The explanation connects the physical model to the representation used. Where kernels are studied, explain that connection too. |
+| Understanding of Ising and representations | The explanation connects the physical model to the representation used. Explain the connection to the chosen kernel. |
 | Numerical interpretation | Results or figures are explained, including relevant limitations. |
-| Meaningful classical comparison | Where a comparison is made, the reference and conditions are identified. |
+| Meaningful classical comparison | The reference and comparison conditions are identified. |
 | Critical assessment of quantum behaviour or advantage | Claims are supported by the evidence; no particular numerical performance or quantum advantage is required. |
 
 ## Submission
 
-Use your existing GitHub repository to document the work. Follow the official course instructions for the submission channel and deadline. Independent learners can use the materials without submitting work.
+Submit a link to your GitHub repository according to the official course instructions for the deadline and submission channel. Include a readable report, executable code, parameter values, figures or tables, and your own interpretation. Record the dependencies and execution procedure. Use the six tasks above as a self-assessment checklist. Independent learners can use the materials without submitting work.
 
 ## References
 
