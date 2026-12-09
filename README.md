@@ -6,16 +6,6 @@
 
 **[Open the homework: DMRG and the transverse-field Ising model](tutorials/TUTORIAL_2026_2027/Quimb_DMRG_MPS_TFIM.ipynb)**
 
-## Why Ising and DMRG in a QML course?
-
-An Ising energy assigns a cost to a configuration of binary variables. Choosing couplings and fields can encode combinatorial optimization problems [9]. The one-dimensional transverse-field Ising model adds noncommuting quantum terms and provides a tractable benchmark for studying correlations and criticality [1, 2].
-
-We represent the quantum state with an MPS and minimize its energy with DMRG [3–5]. The tensors are adjustable parameters, the bond dimension controls representation capacity, and the Hamiltonian defines the objective. This is variational optimization, not supervised learning. Tensor networks can also be used for supervised learning with a different objective and data encoding [11].
-
-For a fixed chain length and a fixed list of observables, each choice of physical parameters x produces an approximate state and a vector of expectation values phi(x). These vectors can be used as features. A possible kernel is their inner product; another is the squared overlap of normalized states in the same Hilbert space [12]. Both constructions give positive semidefinite Gram matrices. Neither is implemented in this notebook, and neither alone establishes quantum contextuality or advantage.
-
-The homework focuses on modelling, optimizing, computing, plotting and interpreting the existing simulations. The bond-dimension experiment illustrates the relationship between representation capacity and numerical accuracy; the entropy and correlation experiments explore the information contained in the representation [6, 7]. Quimb supplies the solver [8]. The optional JAX benchmark [10] measures a synthetic workload, not quantum advantage.
-
 ## Homework
 
 1. Open the notebook and run the installation and import cells.
@@ -27,6 +17,64 @@ The homework focuses on modelling, optimizing, computing, plotting and interpret
 7. Document your experiment, code and results in your GitHub repository.
 
 For a starting example, use the bond-dimension experiment in Section 4. Quimb is sufficient; VQE is optional. Follow the official course submission instructions.
+
+### Connection to the syllabus
+
+The exercise concerns six objectives: construct Ising instances, define a representation or feature map, construct and inspect a contextual or quantum kernel, analyse its matrix, compare with a classical reference, and critically discuss any gain. The simulations below the homework link support the first two objectives directly and provide background for the remaining ones. Kernel construction and matrix analysis are not implemented in the supplied notebook. Continue work already started under the course instructions.
+
+## From artificial intelligence to quantum machine learning
+
+### What does it mean to learn?
+
+A learning system uses experience or data to improve its performance on a task. In supervised learning, examples have targets; in unsupervised learning, we seek structure without prescribed labels. Training adjusts model parameters, generalization concerns performance on unseen examples, and trainability concerns whether the optimization can be carried out effectively. Solving an optimization problem is related to learning, but does not by itself establish generalization.
+
+Across these paradigms, five questions recur: how do we represent information, compose simple operations, extract structure, optimize a model and account for computational resources?
+
+### Local rules and collective behaviour
+
+Automata describe systems through states and transition rules. In cellular automata, local update rules can generate complex global patterns. The Ising model instead assigns an energy to configurations of interacting binary variables. It does not specify a dynamics until we choose an update rule. Both examples illustrate how local interactions can generate collective structure.
+
+For spins $s_i$ taking values +1 or -1, a classical Ising energy is
+
+$$E(s)=-\sum_{i<j}J_{ij}s_is_j-\sum_i h_i s_i.$$
+
+Choosing the couplings and fields can encode binary optimization problems [9]. The simple uniform chain used here is a benchmark, not a claim that every Ising problem is computationally hard.
+
+### Re-quantization: what changes?
+
+Replacing binary spin variables with Pauli operators and introducing a transverse field gives, in a conventional ferromagnetic normalization,
+
+$$H=-J\sum_i Z_i Z_{i+1}-b\sum_i X_i.$$
+
+The noncommuting terms produce quantum fluctuations. The one-dimensional model has a well-understood quantum phase transition [1, 2]. The notebook uses the library's own spin normalization; its field parameter must not be identified with the coefficient in this equation without checking conventions.
+
+Quantum representations change the available states, operations and measurement statistics. They need not make a problem harder or easier to solve. Classical simulation is a way to investigate that distinction.
+
+### Representation, information and capacity
+
+A general state of L qubits requires exponentially many amplitudes. Matrix product states (MPS) represent these amplitudes through a chain of local tensors [3]. The bond dimension controls the capacity of this representation: across a single bond of dimension chi, the entropy in bits cannot exceed log2(chi). Entanglement area laws and critical scaling explain why some states are easier to approximate than others [6, 7].
+
+This is a concrete analogue of choosing a feature dimension, matrix rank or neural-network architecture. Tensor networks also support supervised learning when supplied with a data encoding and a suitable loss [11].
+
+### Optimization and quantum-inspired learning
+
+DMRG optimizes MPS tensors to approximate the ground state by minimizing the Rayleigh quotient [4, 5]:
+
+$$\mathcal L(A;x)=\frac{\langle\psi(A)|H(x)|\psi(A)\rangle}{\langle\psi(A)|\psi(A)\rangle}.$$
+
+Here x denotes the physical instance and A the adjustable tensors. DMRG uses local optimization and singular-value truncation; it is not supervised training. We use Quimb [8] to explore how representation capacity, correlations and computational effort interact. Regression in the notebook provides a separate example of fitting a model to numerical data.
+
+### Features, similarity and kernels
+
+At fixed chain length, varying the field generates a family of Ising instances. For each instance, DMRG produces an approximate state. A fixed list of observables gives a feature vector; its inner product with another feature vector defines a classical kernel. Alternatively, the squared overlap of normalized states in a common Hilbert space defines a quantum-state kernel [12].
+
+Both kernels are positive semidefinite Gram constructions. The existing notebook generates states and observables but does not explicitly construct a kernel matrix. A quantum-state kernel is not automatically a contextuality witness. The point of the exercise is to understand what the representation and its similarities reveal about the Ising problem, rather than duplicate the separate SVM classification exercise.
+
+### What can quantum advantage mean?
+
+A useful comparison specifies the task, accuracy, input access and computational resources. Expressivity does not guarantee trainability, and a quantum representation may admit efficient classical simulation. DMRG is a classical, quantum-inspired method that helps us explore these limits. The optional JAX benchmark [10] measures a synthetic workload and does not demonstrate a DMRG speedup or quantum advantage.
+
+These ideas motivate the subsequent course topics: PCA and clustering explore structure; neural networks learn parameterized functions; SVMs use similarity; quantum kernels and quantum neural networks explore alternative representations and operations.
 
 ## Assessment
 
