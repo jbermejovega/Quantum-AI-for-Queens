@@ -43,6 +43,10 @@ For a fixed list of observables, collect one feature vector per instance as a ro
 | Qibo | Optional exact diagonalization. |
 | JAX | Optional compiled numerical workloads on supported devices. |
 
+## Supplementary learning materials
+
+[Learning to develop scientific software — setup, Python, VS Code, Git and Jupyter](supplement/DEVELOPMENT_GUIDE.md). Use this guide for independent practice with development tools and scientific computing.
+
 ## From artificial intelligence to quantum machine learning
 
 ### What does it mean to learn?
