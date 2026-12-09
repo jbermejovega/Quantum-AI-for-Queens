@@ -15,8 +15,8 @@ Uso para estudiantes y autoaprendizaje: Se autoriza la consulta, descarga y ejec
     - [2.3 Open the notebook](#23-open-the-notebook)
   - [3. Run and understand the existing experiment](#3-run-and-understand-the-existing-experiment)
     - [3.1 Run the relevant cells](#31-run-the-relevant-cells)
-    - [3.2 Quimb: what are you looking at?](#32-quimb-what-are-you-looking-at)
-    - [3.3 VQE: what are you looking at?](#33-vqe-what-are-you-looking-at)
+    - [3.2 Quimb: interpret the experiments](#32-quimb-interpret-the-experiments)
+    - [3.3 VQE: interpret the experiments](#33-vqe-interpret-the-experiments)
   - [4. Explore and interpret](#4-explore-and-interpret)
     - [4.1 Change an existing parameter](#41-change-an-existing-parameter)
     - [4.2 Explain the result](#42-explain-the-result)
@@ -28,14 +28,24 @@ Uso para estudiantes y autoaprendizaje: Se autoriza la consulta, descarga y ejec
     - [6.1 Problem A — Explore the Ising model with Quimb](#61-problem-a--explore-the-ising-model-with-quimb)
     - [6.2 Problem B — Explore the Ising model with VQE](#62-problem-b--explore-the-ising-model-with-vqe)
     - [6.3 Assessment criteria](#63-assessment-criteria)
-- [References for the practical](#references-for-the-practical)
+- [Bibliography and learning resources](#bibliography-and-learning-resources)
+  - [B1. Course materials](#b1-course-materials)
+  - [B2. Research papers](#b2-research-papers)
 - [Other course tutorials](#other-course-tutorials)
 
 ## Tutorials · 2026–2027
 
+This guide supports classroom teaching, practical sessions and independent study of the existing course materials. The same notebooks and references serve all three settings; no additional assignment is introduced.
+
+| Setting | Suggested use |
+|---|---|
+| Classroom | Discuss the model, methods and interpretation of figures. |
+| Practical session | Run and explore the relevant notebook cells. |
+| Independent study | Follow the walkthrough at your own pace and use the bibliography for background. |
+
 ### 1. Find your experiment
 
-Both notebooks study the transverse-field Ising model. Continue with the notebook and GitHub repository you are already working with. This walkthrough explains the existing practical; it introduces no new assignment or requirements.
+Both notebooks study the transverse-field Ising model (B1.1–B1.3). Continue with the notebook and GitHub repository you are already working with. This walkthrough explains the existing practical; it introduces no new assignment or requirements.
 
 - **[Quimb: DMRG, matrix product states and transverse-field Ising](tutorials/TUTORIAL_2026_2027/Quimb_DMRG_MPS_TFIM.ipynb)** — study physical properties using tensor networks.
 - **[Variational Quantum Eigensolver: transverse-field Ising](tutorials/TUTORIAL_2026_2027/VQE_TFIM.ipynb)** — approximate ground-state energy using parameterized circuits.
@@ -73,7 +83,7 @@ Read the notebook's installation and import cells. Starting JupyterLab does not 
 
 Read the explanations and execute the relevant code cells in order, including their dependencies. Start with the original parameters where practical. Larger calculations may take longer.
 
-#### 3.2 Quimb: what are you looking at?
+#### 3.2 Quimb: interpret the experiments
 
 | Experiment | What to observe |
 |---|---|
@@ -84,7 +94,7 @@ Read the explanations and execute the relevant code cells in order, including th
 | Exact diagonalization | Numerical reference for small systems |
 | Benchmarks | Time required by different computational workloads |
 
-#### 3.3 VQE: what are you looking at?
+#### 3.3 VQE: interpret the experiments
 
 | Experiment | What to observe |
 |---|---|
@@ -162,12 +172,25 @@ The following criteria explain what can be assessed in the existing work, rather
 
 The notebooks provide representations and simulations, not an explicit contextual-kernel implementation. This guide does not replace the syllabus or change existing assessment arrangements.
 
-## References for the practical
+## Bibliography and learning resources
 
-- [Recursive QAOA · arXiv:2211.15832v2](tutorials/TUTORIAL_2026_2027/bibliography/2211.15832v2.pdf)
-- [Renormalization group and Monte Carlo · arXiv:2401.04811v1](tutorials/TUTORIAL_2026_2027/bibliography/2401.04811v1.pdf)
-- [Modified recursive QAOA · arXiv:2408.13207v2](tutorials/TUTORIAL_2026_2027/bibliography/2408.13207v2.pdf)
-- [Ising model notes](tutorials/TUTORIAL_2026_2027/notes_ising.pdf)
+The references below are already included in the course repository. The labels for the research papers describe their topics; the arXiv identifiers specify the exact versions. Use them as background reading, not as additional assessed tasks.
+
+### B1. Course materials
+
+| Reference | Resource | Suggested use |
+|---|---|---|
+| B1.1 | [Ising model notes](tutorials/TUTORIAL_2026_2027/notes_ising.pdf) | Physical background for both notebooks |
+| B1.2 | [Quimb: DMRG, MPS and TFIM](tutorials/TUTORIAL_2026_2027/Quimb_DMRG_MPS_TFIM.ipynb) | Tensor-network simulations and observables |
+| B1.3 | [VQE: TFIM](tutorials/TUTORIAL_2026_2027/VQE_TFIM.ipynb) | Variational circuits and numerical comparisons |
+
+### B2. Research papers
+
+| Reference | Topic and version | Resource |
+|---|---|---|
+| B2.1 | Recursive QAOA — arXiv:2211.15832v2 | [Course PDF](tutorials/TUTORIAL_2026_2027/bibliography/2211.15832v2.pdf) |
+| B2.2 | Renormalization group and Monte Carlo — arXiv:2401.04811v1 | [Course PDF](tutorials/TUTORIAL_2026_2027/bibliography/2401.04811v1.pdf) |
+| B2.3 | Modified recursive QAOA — arXiv:2408.13207v2 | [Course PDF](tutorials/TUTORIAL_2026_2027/bibliography/2408.13207v2.pdf) |
 
 ## Other course tutorials
 
