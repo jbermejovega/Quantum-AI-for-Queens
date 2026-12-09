@@ -18,7 +18,7 @@ Uso para estudiantes y autoaprendizaje: Se autoriza la consulta, descarga y ejec
 3. Compare and interpret the results.
 4. Document the experiment, results and interpretation in your GitHub repository.
 
-**Scope:** Quimb is sufficient; VQE is optional. Continue with work already started. There is no need to complete every experiment.
+<!-- **Scope:** Quimb is sufficient; VQE is optional. Continue with work already started. There is no need to complete every experiment. -->
 
 ### Assessment
 
