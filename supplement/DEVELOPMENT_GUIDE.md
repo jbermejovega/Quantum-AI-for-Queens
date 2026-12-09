@@ -2,7 +2,7 @@
 
 **Jara Juana Bermejo Vega**
 
-Supplementary bridging material for independent learning. The original course guide is reproduced below, including its table of contents and illustrations. Historical HHL exercises and Qiskit 0.40 instructions are not part of the current Ising homework. Use an isolated environment; do not uninstall existing tools or change system-wide settings merely to follow these examples. For current coursework see the [course README](../README.md).
+This guide covers scientific software development and includes historical examples using HHL and Qiskit 0.40. For these examples, use a separate project environment and retain your existing installations and system settings. For current coursework see the [course README](../README.md).
 
 # 1 Table of Contents
 
@@ -120,7 +120,7 @@ Throughout the course we will work with Python Anaconda (miniconda distro), with
 
 We will install Python miniconda, which is a minimal version of conda: it has a smaller size, although we will have to choose which packages to install manually.
 
-**Package managers conda vs. pip.** Importantly, Anaconda comes with two package managers, conda and pip. They have different uses, but we can use both. We should never use both to install the same package in the same environment. As a rule of thumb, we will be following the recommendations below to choose between one or another:
+**Package managers conda vs. pip.** Importantly, Anaconda comes with two package managers, conda and pip. They have different uses, but we can use both. Choose one package manager for each package within an environment. As a rule of thumb, we will be following the recommendations below to choose between one or another:
 
 * **Base python.** We will use  “conda” package manager in the Anaconda Terminal (admin version) to manage packages on our base Python distribution (if you are on standard Python, you should use “pip” instead). Example: conda install package.
 * **Environments**. We will also use conda to create and manage separate Python environments. We will use the package manager pip to create Qiskit environments.
@@ -143,7 +143,7 @@ To use environments, we should choose a preferred location in which to store inf
 
 ## 3.6 Version control with Git
 
-If you have never used git, set-up a GitHub account and then configure your SSH keys to be able to work remotely:
+To get started with Git, create a GitHub account and configure SSH keys for remote access:
 
 * Manual to configure the user name in Github [https://docs.github.com/es/get-started/getting-started-with-git/setting-your-username-in-git](https://docs.github.com/es/get-started/getting-started-with-git/setting-your-username-in-git)
 * Manual to configure the email in Github[https://docs.github.com/es/account-and-profile/setting-up-and-managing-your-github-user-account/managing-email-preferences/setting-your-commit-email-address](https://docs.github.com/es/account-and-profile/setting-up-and-managing-your-github-user-account/managing-email-preferences/setting-your-commit-email-address)
