@@ -7,8 +7,13 @@ Uso para estudiantes y autoaprendizaje: Se autoriza la consulta, descarga y ejec
 
 ## Contents
 
-- [Tutorials · 2026–2027](#tutorials--20262027)
-  - [1. Find your experiment](#1-find-your-experiment)
+- [Problem sheet · Homework 2026–2027](#problem-sheet--homework-20262027)
+  - [1. Problem A — Explore the Ising model with Quimb](#1-problem-a--explore-the-ising-model-with-quimb)
+  - [2. Optional Problem B — Explore the Ising model with VQE](#2-optional-problem-b--explore-the-ising-model-with-vqe)
+  - [3. Assessment criteria](#3-assessment-criteria)
+  - [4. Submission and support](#4-submission-and-support)
+- [Learning materials · Lecture notes and codebook](#learning-materials--lecture-notes-and-codebook)
+  - [1. Bridge to the problem sheet](#1-bridge-to-the-problem-sheet)
   - [2. Prepare and open Jupyter](#2-prepare-and-open-jupyter)
     - [2.1 Download the materials](#21-download-the-materials)
     - [2.2 Prepare your Python environment](#22-prepare-your-python-environment)
@@ -21,20 +26,53 @@ Uso para estudiantes y autoaprendizaje: Se autoriza la consulta, descarga y ejec
     - [4.1 Change an existing parameter](#41-change-an-existing-parameter)
     - [4.2 Explain the result](#42-explain-the-result)
     - [4.3 Connect to machine learning](#43-connect-to-machine-learning)
-  - [5. Document your existing work](#5-document-your-existing-work)
-    - [5.1 Record the experiment](#51-record-the-experiment)
-    - [5.2 If a cell fails](#52-if-a-cell-fails)
-  - [6. Practical problems and assessment](#6-practical-problems-and-assessment)
-    - [6.1 Problem A — Explore the Ising model with Quimb](#61-problem-a--explore-the-ising-model-with-quimb)
-    - [6.2 Optional Problem B — Explore the Ising model with VQE](#62-optional-problem-b--explore-the-ising-model-with-vqe)
-    - [6.3 Assessment criteria](#63-assessment-criteria)
-  - [7. Submission and support](#7-submission-and-support)
+- [Report and style guide](#report-and-style-guide)
+  - [1. Record the experiment](#1-record-the-experiment)
+  - [2. Debugging and reporting errors](#2-debugging-and-reporting-errors)
 - [Bibliography and learning resources](#bibliography-and-learning-resources)
   - [B1. Course materials](#b1-course-materials)
   - [B2. Research papers](#b2-research-papers)
 - [Other course tutorials](#other-course-tutorials)
 
-## Tutorials · 2026–2027
+## Problem sheet · Homework 2026–2027
+
+Quimb is sufficient for the practical. VQE was mentioned in class but not covered in detail and is optional. Continue with work already started. The following problem descriptions organize the existing work. They are not additional exercises to complete, and do not require restarting an existing repository.
+
+### 1. Problem A — Explore the Ising model with Quimb
+
+**Question:** How does changing a physical or numerical parameter affect the simulated system?
+
+Use the existing Quimb experiment you are working with. For example, vary the transverse field and inspect magnetization, or vary the bond dimension and inspect energy or entanglement. Explain the observed change using the physical model and the numerical method.
+
+**Evidence of understanding:** identifiable parameters, numerical results or plots, and an explanation of what they show.
+
+### 2. Optional Problem B — Explore the Ising model with VQE
+
+**Question:** How does a parameterized circuit approximate the ground-state energy?
+
+Use the existing VQE experiment if this is your chosen route. Explore its parameters or existing numerical comparisons. When comparing energies, check that the physical parameters and Hamiltonian conventions agree.
+
+**Evidence of understanding:** identifiable circuit or experiment settings, energy results, and an interpretation of the approximation and its limitations.
+
+### 3. Assessment criteria
+
+The following criteria explain what can be assessed in the existing work, rather than prescribing additional experiments.
+
+| Criterion | What makes it observable |
+|---|---|
+| Correct formulation and implementation | The model, method and parameters are identifiable and the calculation is appropriate. |
+| Understanding of Ising and representations | The explanation connects the physical model to the representation used. Where kernels are studied, explain that connection too. |
+| Numerical interpretation | Results or figures are explained, including relevant limitations. |
+| Meaningful classical comparison | Where a comparison is made, the reference and conditions are identified. |
+| Critical assessment of quantum behaviour or advantage | Claims are supported by the evidence; no particular numerical performance or quantum advantage is required. |
+
+The notebooks provide representations and simulations, not an explicit contextual-kernel implementation. This guide does not replace the syllabus or change existing assessment arrangements.
+
+### 4. Submission and support
+
+For assessed coursework, use the existing course submission arrangements. The deadline and submission channel are not specified by this repository; consult the official course instructions. This guide does not set a new deadline. For independent study, no submission is required.
+
+## Learning materials · Lecture notes and codebook
 
 This guide supports classroom teaching, practical sessions and independent study of the existing course materials. The same notebooks and references serve all three settings; no additional assignment is introduced.
 
@@ -44,7 +82,7 @@ This guide supports classroom teaching, practical sessions and independent study
 | Practical session | Run and explore the relevant notebook cells. |
 | Independent study | Follow the walkthrough at your own pace and use the bibliography for background. |
 
-### 1. Find your experiment
+### 1. Bridge to the problem sheet
 
 Quimb is sufficient for the practical. VQE was mentioned in class but was not covered in detail; it is optional further study. If you have already chosen VQE, you may continue with that work. Both notebooks study the transverse-field Ising model (B1.1–B1.3). Continue with the notebook and GitHub repository you are already working with. This walkthrough explains the existing practical; it introduces no new assignment or requirements.
 
@@ -129,57 +167,19 @@ What did you change? What happened to the numbers or plots? What does that mean 
 
 States, tensor networks, circuits and observables provide different representations of physical systems. Such representations can support comparison and analysis. A kernel is a comparison function satisfying appropriate mathematical conditions. These notebooks do not explicitly construct a contextual kernel.
 
-### 5. Document your existing work
+## Report and style guide
 
-#### 5.1 Record the experiment
+### 1. Record the experiment
 
 Use your existing GitHub repository to explain the experiment, parameters, results and interpretation. Record relevant Python and package versions, hardware and execution times when reporting results.
 
 An illustrative repository layout is `README.md` plus your existing notebook or Python code and results. Equivalent layouts are fine.
 
-#### 5.2 If a cell fails
+### 2. Debugging and reporting errors
 
 Record the error and any workaround you found. Explain why an alternative implementation should calculate the same quantity. You do not need to restart work already completed.
 
-**Known Quimb issues:** In cell 20 (index 19), the legend call needs a closing parenthesis before `plt.xticks`. In the local magnetization block (index 6), a reported workaround for the ndarray dimension error is `np.real(psi.local_expectation_canonical(Z_op, where=site_central, normalized=True))`. This workaround has been reported to run, but its numerical equivalence has not yet been independently verified.
-
-### 6. Practical problems and assessment
-
-The following problem descriptions organize the work already described above. They are not additional exercises to complete, and do not require restarting an existing repository.
-
-#### 6.1 Problem A — Explore the Ising model with Quimb
-
-**Question:** How does changing a physical or numerical parameter affect the simulated system?
-
-Use the existing Quimb experiment you are working with. For example, vary the transverse field and inspect magnetization, or vary the bond dimension and inspect energy or entanglement. Explain the observed change using the physical model and the numerical method.
-
-**Evidence of understanding:** identifiable parameters, numerical results or plots, and an explanation of what they show.
-
-#### 6.2 Optional Problem B — Explore the Ising model with VQE
-
-**Question:** How does a parameterized circuit approximate the ground-state energy?
-
-Use the existing VQE experiment if this is your chosen route. Explore its parameters or existing numerical comparisons. When comparing energies, check that the physical parameters and Hamiltonian conventions agree.
-
-**Evidence of understanding:** identifiable circuit or experiment settings, energy results, and an interpretation of the approximation and its limitations.
-
-#### 6.3 Assessment criteria
-
-The following criteria explain what can be assessed in the existing work, rather than prescribing additional experiments.
-
-| Criterion | What makes it observable |
-|---|---|
-| Correct formulation and implementation | The model, method and parameters are identifiable and the calculation is appropriate. |
-| Understanding of Ising and representations | The explanation connects the physical model to the representation used. Where kernels are studied, explain that connection too. |
-| Numerical interpretation | Results or figures are explained, including relevant limitations. |
-| Meaningful classical comparison | Where a comparison is made, the reference and conditions are identified. |
-| Critical assessment of quantum behaviour or advantage | Claims are supported by the evidence; no particular numerical performance or quantum advantage is required. |
-
-The notebooks provide representations and simulations, not an explicit contextual-kernel implementation. This guide does not replace the syllabus or change existing assessment arrangements.
-
-### 7. Submission and support
-
-For assessed coursework, use the existing course submission arrangements. The deadline and submission channel are not specified by this repository; consult the official course instructions. This guide does not set a new deadline. For independent study, no submission is required.
+**Known Quimb issues:** The legend call in cell 20 (index 19) needed a closing parenthesis before `plt.xticks`; this has been corrected on the draft branch. Older copies may still need the fix. In the local magnetization block (index 6), a reported workaround for the ndarray dimension error is `np.real(psi.local_expectation_canonical(Z_op, where=site_central, normalized=True))`. This workaround has been reported to run, but its numerical equivalence has not yet been independently verified.
 
 ## Bibliography and learning resources
 
