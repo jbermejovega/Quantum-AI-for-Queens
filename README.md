@@ -28,7 +28,7 @@ Start with 12–20 spins, three fields and bond dimensions 4 and 8; smaller just
 
 ## Assessment
 
-Correct formulation and implementation; understanding of Ising and representations; numerical interpretation; meaningful classical comparison; critical assessment of quantum behaviour and advantage. Scientific quality and justified efficiency matter, not hardware ownership. See the [100-point rubric and evidence checklist](tutorials/TUTORIAL_2026_2027/Quimb_DMRG_MPS_TFIM.ipynb#assessment-rubric).
+Correct formulation and implementation; understanding of Ising and representations; numerical interpretation; meaningful classical comparison; critical assessment of quantum behaviour and advantage. Scientific quality and justified efficiency matter, not hardware ownership.
 
 ## Submission
 
