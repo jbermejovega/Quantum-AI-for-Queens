@@ -28,6 +28,7 @@ Uso para estudiantes y autoaprendizaje: Se autoriza la consulta, descarga y ejec
     - [6.1 Problem A — Explore the Ising model with Quimb](#61-problem-a--explore-the-ising-model-with-quimb)
     - [6.2 Problem B — Explore the Ising model with VQE](#62-problem-b--explore-the-ising-model-with-vqe)
     - [6.3 Assessment criteria](#63-assessment-criteria)
+  - [7. Submission and support](#7-submission-and-support)
 - [Bibliography and learning resources](#bibliography-and-learning-resources)
   - [B1. Course materials](#b1-course-materials)
   - [B2. Research papers](#b2-research-papers)
@@ -134,9 +135,13 @@ States, tensor networks, circuits and observables provide different representati
 
 Use your existing GitHub repository to explain the experiment, parameters, results and interpretation. Record relevant Python and package versions, hardware and execution times when reporting results.
 
+An illustrative repository layout is `README.md` plus your existing notebook or Python code and results. Equivalent layouts are fine.
+
 #### 5.2 If a cell fails
 
 Record the error and any workaround you found. Explain why an alternative implementation should calculate the same quantity. You do not need to restart work already completed.
+
+**Known Quimb issues:** In cell 20 (index 19), the legend call needs a closing parenthesis before `plt.xticks`. In the local magnetization block (index 6), a reported workaround for the ndarray dimension error is `np.real(psi.local_expectation_canonical(Z_op, where=site_central, normalized=True))`. This workaround has been reported to run, but its numerical equivalence has not yet been independently verified.
 
 ### 6. Practical problems and assessment
 
@@ -171,6 +176,10 @@ The following criteria explain what can be assessed in the existing work, rather
 | Critical assessment of quantum behaviour or advantage | Claims are supported by the evidence; no particular numerical performance or quantum advantage is required. |
 
 The notebooks provide representations and simulations, not an explicit contextual-kernel implementation. This guide does not replace the syllabus or change existing assessment arrangements.
+
+### 7. Submission and support
+
+For assessed coursework, use the existing course submission arrangements. The deadline and submission channel are not specified by this repository; consult the official course instructions. This guide does not set a new deadline. For independent study, no submission is required.
 
 ## Bibliography and learning resources
 
