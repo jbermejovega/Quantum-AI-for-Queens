@@ -30,7 +30,7 @@ $
 H=-J\sum_i Z_i Z_{i+1}-b\sum_i X_i.
 $
 
-The noncommuting terms produce quantum fluctuations. The one-dimensional model has a well-understood quantum phase transition [1, 2]. The notebook uses the library's own spin normalization; its field parameter must not be identified with the coefficient in this equation without checking conventions.
+The noncommuting terms produce quantum fluctuations. The one-dimensional model has a well-understood quantum phase transition [1, 2]. The notebook uses the library's own spin normalization; match its field parameter to the coefficient in this equation using the library's conventions.
 
 Quantum representations change the available states, operations and measurement statistics. They need not make a problem harder or easier to solve. Classical simulation is a way to investigate that distinction.
 
