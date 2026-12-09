@@ -31,11 +31,11 @@ The tutorial explains how to carry out the homework. Use the sections that suppo
 | Observables | Extract numerical information from the optimized state |
 | Plots | Make trends and comparisons visible |
 
-From a machine-learning perspective, the MPS tensors are adjustable parameters, the energy is the objective function and DMRG is the optimization procedure. This is variational optimization rather than supervised learning on labelled data. The computed observables can also serve as features for further analysis. The notebooks do not explicitly construct a contextual kernel.
+From a machine-learning perspective, the MPS tensors are adjustable parameters, the energy is the objective function and DMRG is the optimization procedure. This is variational optimization rather than supervised learning on labelled data. The computed observables can also serve as features for further analysis. The starter experiment constructs a classical kernel from quantum-state observables.
 
 ### Setup
 
-Download the repository if you do not already have it:
+To obtain a local copy, download the repository:
 
 ```bash
 git clone https://github.com/jbermejovega/Quantum-AI-for-Queens.git
