@@ -8,16 +8,37 @@
 
 ## Homework
 
-Prepare one computational scientific report using the transverse-field Ising model. Use the notebook's numerical methods to investigate a parameterized family of problems.
+Prepare one computational scientific report using a parameterized family of transverse-field Ising models. Reuse the same simulations across the six tasks. The numbered questions guide the report; they are not separate projects.
 
-| Task | Activity | Evidence |
-| --- | --- | --- |
-| 1. Model | Fix the chain length and coupling; vary the transverse field. | Hamiltonian, parameters and scientific question. |
-| 2. Represent | Approximate ground states with DMRG; compare two bond dimensions at a fixed field. | Energy or observable comparison and explanation of MPS capacity. |
-| 3. Construct | Choose a feature map from states or observables and calculate a kernel. | Mathematical definition and executable code. |
-| 4. Analyse | Visualize the kernel matrix and relate its entries to the physical parameters. | Labelled figure and interpretation. |
-| 5. Validate | Compare with a classical reference, such as a Gaussian kernel on the field. | Comparison and justification of the reference. |
-| 6. Discuss | Explain the results, numerical limitations and implications for QML. | Evidence-based conclusions. |
+### Task 1 — Model
+
+- **1.1** Define the Hamiltonian, boundary conditions and meaning of the coupling and transverse field in the chosen convention.
+- **1.2** Fix the chain length and coupling. Select at least three field values, or a smaller justified set if resources are limited. What physical changes do you expect?
+
+### Task 2 — Represent
+
+- **2.1** Use DMRG to approximate the ground state for each instance. Record the parameters, convergence information and one or two observables.
+- **2.2** At one fixed field, compare two maximum bond dimensions. How does representation capacity affect the energy or observable? Explain the role of MPS and DMRG.
+
+### Task 3 — Construct
+
+- **3.1** Choose the same observables for every instance, or normalized states in a common Hilbert space. Define the feature map.
+- **3.2** Construct the kernel matrix using the chosen representation. State the kernel formula and include the code.
+
+### Task 4 — Analyse
+
+- **4.1** Plot the kernel matrix with field values on both axes. Check symmetry and positive semidefiniteness within numerical tolerance.
+- **4.2** Compare selected entries. What physical similarities or differences does the representation capture? What information might it discard?
+
+### Task 5 — Validate
+
+- **5.1** Construct a classical reference, for example a Gaussian kernel directly on the field values. Explain its parameters.
+- **5.2** Compare the two matrices on the same instances. What does the comparison establish? If useful, separately validate a small-system energy against a matched exact calculation.
+
+### Task 6 — Discuss
+
+- **6.1** Summarize the findings using your figures and numerical evidence.
+- **6.2** Discuss approximation, convergence, computational resources and whether the results establish any quantum advantage. Identify limitations and possible improvements.
 
 ### Computational resources
 
