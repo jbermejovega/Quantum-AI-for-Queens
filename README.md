@@ -7,7 +7,13 @@ Uso para estudiantes y autoaprendizaje: Se autoriza la consulta, descarga y ejec
 
 ## Homework · 2026–2027
 
-**One problem: explore the transverse-field Ising model using [Quimb](tutorials/TUTORIAL_2026_2027/Quimb_DMRG_MPS_TFIM.ipynb).**
+**Computational study of the transverse-field Ising model**
+
+In this practical, we will study the transverse-field Ising model using Quimb, a Python library for quantum many-body simulations.
+
+We will use the following Jupyter notebook, which contains the Python code, explanations and numerical experiments for our study.
+
+**Jupyter notebook:** [Transverse-field Ising model with Quimb — Matrix Product States (MPS) and DMRG](tutorials/TUTORIAL_2026_2027/Quimb_DMRG_MPS_TFIM.ipynb)
 
 How does changing a physical or numerical parameter affect the simulated system?
 
