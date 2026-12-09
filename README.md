@@ -32,7 +32,7 @@ Correct formulation and implementation; understanding of Ising and representatio
 
 ## Submission
 
-GitHub repository with report, executable code, parameters, results and interpretation. Follow the official course instructions for the deadline and submission channel.
+Submit a link to your GitHub repository containing a scientific report in **codebook style**: a readable narrative integrating executable code, model and parameters, figures, numerical results and interpretation. Organize it by the six homework tasks and include instructions for reproducing the calculations. See the [scientific software development guide](supplement/DEVELOPMENT_GUIDE.md) for help with Python, Git and Jupyter. Follow the official course instructions for the deadline and submission channel.
 
 ## Supplementary learning materials
 
