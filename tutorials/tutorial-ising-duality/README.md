@@ -1,17 +1,15 @@
 # Codebook 2026 — Ising, duality and contextual kernels
 
 **Course:** Quantum Machine Learning · UIMP  
-**Format:** SIGILBOOK / PLURALTYPE textbook codebook  
 **Audience:** Physics · Mathematics · Computer Science  
-**Status:** public teaching projection
 
 ## Install
 
-The public codebook has a deliberately small scientific base:
+Install the scientific dependencies and open the notebook:
 
 ```bash
-git clone https://github.com/jbermejovega/UIMPIntroToQuantumAI.git
-cd UIMPIntroToQuantumAI/tutorials/practica-2026-ising-duality
+git clone https://github.com/jbermejovega/Quantum-AI-for-Queens.git
+cd Quantum-AI-for-Queens/tutorials/tutorial-ising-duality
 
 python -m venv .venv
 source .venv/bin/activate
@@ -26,50 +24,7 @@ On Windows PowerShell, activate with:
 .venv\Scripts\Activate.ps1
 ```
 
-### SIGIL4Py layer
-
-The notebook is scientifically self-contained. If a public `sigil4py` distribution is available in your configured package source, install it as an optional semantic/replay layer:
-
-```bash
-python -m pip install sigil4py
-```
-
-The notebook detects it with a guarded import. Absence of `sigil4py` does **not** change the Ising/Hopfield/TFIM calculations.
-
-This separation is intentional:
-
-```text
-scientific result != private SIGILBOOK availability
-public codebook + optional sigil4py projection
-```
-
-## Textbook type
-
-The codebook follows the textbook grammar used by the SIGILBOOK computational-physics masterbook:
-
-```text
-chapter
--> mathematical kernel
--> observables
--> executable model
--> experiment
--> interpretation
--> reproducibility witness
--> exercises
-```
-
-The typed pedagogical carriers are:
-
-```text
-SIGIL[chapter]
-PLURALTYPE[valid representations]
-QUNO[coexisting alternatives]
-CODEBOOK[executable witness]
-```
-
-Here, **QUNO means plurality without identity collapse**. Distinct physical mechanisms remain distinct even when they are compared through the same pedagogical interface.
-
-## Base-course path
+## Topics
 
 1. Classical Ising model and local Metropolis dynamics.
 2. Onsager critical scale and Kramers–Wannier dual coupling.
@@ -87,10 +42,7 @@ The notebook also keeps optional research bridges for TFG/TFM/PhD work:
 - Anderson and Aubry–André localization;
 - circle map, Arnold tongues and Kuramoto order;
 - 1D/2D swarmalators;
-- Bose/Jaynes–Cummings–Hubbard vocabulary;
-- SIGILITAS / QUAZRIS / QUNO semantic adapters.
-
-These sections are synchronized through [Research Sync](../../docs/teaching/RESEARCH_SYNC_TFG_TFM_PHD_V1.md), not through the ordinary course syllabus.
+- Bose/Jaynes–Cummings–Hubbard vocabulary.
 
 ## Scientific boundary
 
@@ -112,15 +64,5 @@ jbermejovega/fisicacomputacional
   -> Modelo Hopfield
 ```
 
-The UIMP repository adds the QML, duality, contextual-kernel and typed-codebook layers.
+This repository extends these materials to quantum machine learning, duality and contextual kernels.
 
-## Replay
-
-Run:
-
-```bash
-cd ../..
-python tools/koko_docencia.py preworkflow
-```
-
-The preworkflow validates the CCMS manifest, the acyclic execution DAG, the scientific core, the notebook structure and the SQLite knowledge-base projection.
