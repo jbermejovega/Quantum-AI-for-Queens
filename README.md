@@ -7,22 +7,18 @@ Uso para estudiantes y autoaprendizaje: Se autoriza la consulta, descarga y ejec
 
 ## Homework · 2026–2027
 
-**Computational study of the transverse-field Ising model**
+**Computational study of the transverse-field Ising model.** We will use Quimb, a Python library for quantum many-body simulations, to study how changing a physical or numerical parameter affects the system.
 
-In this practical, we will study the transverse-field Ising model using Quimb, a Python library for quantum many-body simulations.
+**Jupyter notebook:** [Ising model with Quimb — MPS and DMRG](tutorials/TUTORIAL_2026_2027/Quimb_DMRG_MPS_TFIM.ipynb) · Python code, explanations and numerical experiments.
 
-We will use the following Jupyter notebook, which contains the Python code, explanations and numerical experiments for our study.
-
-**Jupyter notebook:** [Transverse-field Ising model with Quimb — Matrix Product States (MPS) and DMRG](tutorials/TUTORIAL_2026_2027/Quimb_DMRG_MPS_TFIM.ipynb)
-
-How does changing a physical or numerical parameter affect the simulated system?
+**What we will do**
 
 1. Run an existing experiment in the notebook.
-2. Change an existing parameter, for example the transverse field or bond dimension.
-3. Compare the results and explain what they mean.
-4. Document your experiment, results and interpretation in your GitHub repository.
+2. Change a parameter, such as the transverse field or bond dimension.
+3. Compare and interpret the results.
+4. Document the experiment, results and interpretation in your GitHub repository.
 
-Quimb is sufficient. VQE is optional; if you have already started with VQE, continue with your existing work. You do not need to restart or complete every notebook experiment.
+**Scope:** Quimb is sufficient; VQE is optional. Continue with work already started. There is no need to complete every experiment.
 
 ### Assessment
 
