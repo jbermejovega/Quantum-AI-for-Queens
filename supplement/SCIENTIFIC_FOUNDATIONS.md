@@ -1,0 +1,85 @@
+# Scientific foundations and references
+
+**Jara Juana Bermejo Vega**
+
+## From artificial intelligence to quantum machine learning
+
+### What does it mean to learn?
+
+A learning system uses experience or data to improve its performance on a task. In supervised learning, examples have targets; in unsupervised learning, we seek structure without prescribed labels. Training adjusts model parameters, generalization concerns performance on unseen examples, and trainability concerns whether the optimization can be carried out effectively. Solving an optimization problem is related to learning, but does not by itself establish generalization.
+
+Across these paradigms, five questions recur: how do we represent information, compose simple operations, extract structure, optimize a model and account for computational resources?
+
+### Local rules and collective behaviour
+
+Automata describe systems through states and transition rules. In cellular automata, local update rules can generate complex global patterns. The Ising model instead assigns an energy to configurations of interacting binary variables. It does not specify a dynamics until we choose an update rule. Both examples illustrate how local interactions can generate collective structure.
+
+For spins $s_i$ taking values +1 or -1, a classical Ising energy is
+
+$
+E(s)=-\sum_{i\lt j}J_{ij}s_is_j-\sum_i h_i s_i.
+$
+
+Choosing the couplings and fields can encode binary optimization problems [9]. The simple uniform chain used here is a benchmark, not a claim that every Ising problem is computationally hard.
+
+### Re-quantization: what changes?
+
+Replacing binary spin variables with Pauli operators and introducing a transverse field gives, in a conventional ferromagnetic normalization,
+
+$
+H=-J\sum_i Z_i Z_{i+1}-b\sum_i X_i.
+$
+
+The noncommuting terms produce quantum fluctuations. The one-dimensional model has a well-understood quantum phase transition [1, 2]. The notebook uses the library's own spin normalization; its field parameter must not be identified with the coefficient in this equation without checking conventions.
+
+Quantum representations change the available states, operations and measurement statistics. They need not make a problem harder or easier to solve. Classical simulation is a way to investigate that distinction.
+
+### Representation, information and capacity
+
+A general state of L qubits requires exponentially many amplitudes. Matrix product states (MPS) represent these amplitudes through a chain of local tensors [3]. The bond dimension controls the capacity of this representation: across a single bond of dimension chi, the entropy in bits cannot exceed log2(chi). Entanglement area laws and critical scaling explain why some states are easier to approximate than others [6, 7].
+
+This is a concrete analogue of choosing a feature dimension, matrix rank or neural-network architecture. Tensor networks also support supervised learning when supplied with a data encoding and a suitable loss [11].
+
+### Optimization and quantum-inspired learning
+
+DMRG optimizes MPS tensors to approximate the ground state by minimizing the Rayleigh quotient [4, 5]:
+
+$
+\mathcal L(A;x)=\frac{\langle\psi(A)|H(x)|\psi(A)\rangle}{\langle\psi(A)|\psi(A)\rangle}.
+$
+
+Here x denotes the physical instance and A the adjustable tensors. DMRG uses local optimization and singular-value truncation; it is not supervised training. We use Quimb [8] to explore how representation capacity, correlations and computational effort interact. Regression in the notebook provides a separate example of fitting a model to numerical data.
+
+### Features, similarity and kernels
+
+At fixed chain length, varying the field generates a family of Ising instances. For each instance, DMRG produces an approximate state. A fixed list of observables gives a feature vector; its inner product with another feature vector defines a classical kernel. Alternatively, the squared overlap of normalized states in a common Hilbert space defines a quantum-state kernel [12].
+
+Both kernels are positive semidefinite Gram constructions. A quantum-state kernel is not automatically a contextuality witness. The point of the exercise is to understand what the representation and its similarities reveal about the Ising problem, .
+
+### What can quantum advantage mean?
+
+A useful comparison specifies the task, accuracy, input access and computational resources. Expressivity does not guarantee trainability, and a quantum representation may admit efficient classical simulation. DMRG is a classical, quantum-inspired method that helps us explore these limits. The optional JAX benchmark [10] measures a synthetic workload and does not demonstrate a DMRG speedup or quantum advantage.
+
+These ideas motivate the subsequent course topics: PCA and clustering explore structure; neural networks learn parameterized functions; SVMs use similarity; quantum kernels and quantum neural networks explore alternative representations and operations.
+
+
+## References
+
+The following literature supports the physical models, tensor-network methods and numerical implementations used in the tutorials.
+
+1. P. Pfeuty, “The one-dimensional Ising model with a transverse field,” *Annals of Physics* **57**, 79–90 (1970).
+2. S. Sachdev, *Quantum Phase Transitions*, 2nd ed. (Cambridge University Press, 2011).
+3. R. Orús, “A practical introduction to tensor networks: Matrix product states and projected entangled pair states,” *Annals of Physics* **349**, 117–158 (2014). [arXiv:1306.2164](https://arxiv.org/abs/1306.2164).
+4. S. R. White, “Density matrix formulation for quantum renormalization groups,” *Physical Review Letters* **69**, 2863–2866 (1992). [DOI](https://doi.org/10.1103/PhysRevLett.69.2863).
+5. U. Schollwöck, “The density-matrix renormalization group,” *Reviews of Modern Physics* **77**, 259–315 (2005). [arXiv:cond-mat/0409292](https://arxiv.org/abs/cond-mat/0409292).
+6. J. Eisert, M. Cramer, and M. B. Plenio, “Area laws for the entanglement entropy,” *Reviews of Modern Physics* **82**, 277–306 (2010). [arXiv:0808.3773](https://arxiv.org/abs/0808.3773).
+7. P. Calabrese and J. Cardy, “Entanglement entropy and conformal field theory,” *Journal of Physics A: Mathematical and Theoretical* **42**, 504005 (2009). [arXiv:0905.4013](https://arxiv.org/abs/0905.4013).
+8. J. Gray, *Quimb: documentation*. [Software documentation](https://quimb.readthedocs.io/en/latest/).
+9. A. Lucas, “Ising formulations of many NP problems” (2014). [arXiv:1302.5843](https://arxiv.org/abs/1302.5843).
+10. The JAX Authors, *JAX documentation*. [Software documentation](https://docs.jax.dev/en/latest/).
+11. E. M. Stoudenmire and D. J. Schwab, “Supervised Learning with Tensor Networks,” *Advances in Neural Information Processing Systems* **29** (2016). [arXiv:1605.05775](https://arxiv.org/abs/1605.05775).
+12. M. Schuld and N. Killoran, “Quantum Machine Learning in Feature Hilbert Spaces,” *Physical Review Letters* **122**, 040504 (2019). [DOI](https://doi.org/10.1103/PhysRevLett.122.040504).
+
+
+[2026] JJBV. Todos los derechos reservados.
+Uso para estudiantes y autoaprendizaje: Se autoriza la consulta, descarga y ejecución de estos materiales exclusivamente para el estudio personal y el aprendizaje individual. Uso docente e institucional: Queda prohibida la reproducción, distribución, comunicación pública, proyección sistemática en aula o incorporación sustancial de estos materiales (textos, figuras, presentaciones o notebooks) en asignaturas, cursos o programas impartidos por terceros sin licencia o autorización expresa por escrito del autor, fuera de los límites legales del derecho de cita. Contacto para licencias docentes: [jbermejovega@go.ugr.es].
