@@ -17,7 +17,7 @@ One computational scientific report on the transverse-field Ising model.
 
 1. **Model.** Construct a parameterized family of Ising instances.
 2. **Represent.** Approximate ground states with MPS/DMRG; study representation capacity.
-3. **Construct.** Define a feature map and construct a contextual or quantum kernel.
+3. **Construct.** Define a feature map and construct a kernel from quantum-state-derived features (or a quantum-state kernel).
 4. **Analyse.** Interpret the kernel matrix in relation to the physical model.
 5. **Validate.** Compare with a suitable classical reference.
 6. **Discuss.** Assess numerical limitations, computational resources and potential quantum advantage.
