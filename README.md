@@ -14,6 +14,19 @@ The student-facing practical notebooks are in **[`tutorials/TUTORIAL_2026_2027/`
 
 The notebook cells contain the scientific implementations, figures and numerical results. Read their explanations and imports before running them. Hardware requirements depend on the experiment; GPU acceleration is optional and must be checked for the installed backend.
 
+## Getting started with the practical
+
+Both notebooks study the transverse-field Ising model from different computational perspectives.
+
+- **Quimb:** change existing parameters, such as the magnetic field or system size, and observe how magnetization, correlations or entanglement change. DMRG uses a compressed representation of the quantum state.
+- **VQE:** explore how a parameterized circuit approximates the ground-state energy. The notebook also provides numerical reference methods.
+
+Start with the notebook you are already working with. Read the relevant cells, run them in order, change an existing parameter and look at the resulting numbers or plots. Explain what changed and what you think it means. Record your work in your existing GitHub repository.
+
+The connection with machine learning is through representations: a physical system can be described by a state, a circuit or numerical observables. Such representations can be used to compare systems. The notebooks do not explicitly construct a contextual kernel.
+
+If a cell fails, record the error and any workaround you have found. You can continue with work already started; this guidance does not introduce a new assignment or additional requirements.
+
 ## Run locally
 
 ```bash
