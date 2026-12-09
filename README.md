@@ -5,6 +5,32 @@
 [2026] JJBV. Todos los derechos reservados.
 Uso para estudiantes y autoaprendizaje: Se autoriza la consulta, descarga y ejecución de estos materiales exclusivamente para el estudio personal y el aprendizaje individual. Uso docente e institucional: Queda prohibida la reproducción, distribución, comunicación pública, proyección sistemática en aula o incorporación sustancial de estos materiales (textos, figuras, presentaciones o notebooks) en asignaturas, cursos o programas impartidos por terceros sin licencia o autorización expresa por escrito del autor, fuera de los límites legales del derecho de cita. Contacto para licencias docentes: [jbermejovega@go.ugr.es].
 
+## Contents
+
+- [Tutorials · 2026–2027](#tutorials--20262027)
+  - [1. Find your experiment](#1-find-your-experiment)
+  - [2. Prepare and open Jupyter](#2-prepare-and-open-jupyter)
+    - [2.1 Download the materials](#21-download-the-materials)
+    - [2.2 Prepare your Python environment](#22-prepare-your-python-environment)
+    - [2.3 Open the notebook](#23-open-the-notebook)
+  - [3. Run and understand the existing experiment](#3-run-and-understand-the-existing-experiment)
+    - [3.1 Run the relevant cells](#31-run-the-relevant-cells)
+    - [3.2 Quimb: what are you looking at?](#32-quimb-what-are-you-looking-at)
+    - [3.3 VQE: what are you looking at?](#33-vqe-what-are-you-looking-at)
+  - [4. Explore and interpret](#4-explore-and-interpret)
+    - [4.1 Change an existing parameter](#41-change-an-existing-parameter)
+    - [4.2 Explain the result](#42-explain-the-result)
+    - [4.3 Connect to machine learning](#43-connect-to-machine-learning)
+  - [5. Document your existing work](#5-document-your-existing-work)
+    - [5.1 Record the experiment](#51-record-the-experiment)
+    - [5.2 If a cell fails](#52-if-a-cell-fails)
+  - [6. Practical problems and assessment](#6-practical-problems-and-assessment)
+    - [6.1 Problem A — Explore the Ising model with Quimb](#61-problem-a--explore-the-ising-model-with-quimb)
+    - [6.2 Problem B — Explore the Ising model with VQE](#62-problem-b--explore-the-ising-model-with-vqe)
+    - [6.3 Assessment criteria](#63-assessment-criteria)
+- [References for the practical](#references-for-the-practical)
+- [Other course tutorials](#other-course-tutorials)
+
 ## Tutorials · 2026–2027
 
 ### 1. Find your experiment
@@ -101,6 +127,40 @@ Use your existing GitHub repository to explain the experiment, parameters, resul
 #### 5.2 If a cell fails
 
 Record the error and any workaround you found. Explain why an alternative implementation should calculate the same quantity. You do not need to restart work already completed.
+
+### 6. Practical problems and assessment
+
+The following problem descriptions organize the work already described above. They are not additional exercises to complete, and do not require restarting an existing repository.
+
+#### 6.1 Problem A — Explore the Ising model with Quimb
+
+**Question:** How does changing a physical or numerical parameter affect the simulated system?
+
+Use the existing Quimb experiment you are working with. For example, vary the transverse field and inspect magnetization, or vary the bond dimension and inspect energy or entanglement. Explain the observed change using the physical model and the numerical method.
+
+**Evidence of understanding:** identifiable parameters, numerical results or plots, and an explanation of what they show.
+
+#### 6.2 Problem B — Explore the Ising model with VQE
+
+**Question:** How does a parameterized circuit approximate the ground-state energy?
+
+Use the existing VQE experiment if this is your chosen route. Explore its parameters or existing numerical comparisons. When comparing energies, check that the physical parameters and Hamiltonian conventions agree.
+
+**Evidence of understanding:** identifiable circuit or experiment settings, energy results, and an interpretation of the approximation and its limitations.
+
+#### 6.3 Assessment criteria
+
+The following criteria explain what can be assessed in the existing work, rather than prescribing additional experiments.
+
+| Criterion | What makes it observable |
+|---|---|
+| Correct formulation and implementation | The model, method and parameters are identifiable and the calculation is appropriate. |
+| Understanding of Ising and representations | The explanation connects the physical model to the representation used. Where kernels are studied, explain that connection too. |
+| Numerical interpretation | Results or figures are explained, including relevant limitations. |
+| Meaningful classical comparison | Where a comparison is made, the reference and conditions are identified. |
+| Critical assessment of quantum behaviour or advantage | Claims are supported by the evidence; no particular numerical performance or quantum advantage is required. |
+
+The notebooks provide representations and simulations, not an explicit contextual-kernel implementation. This guide does not replace the syllabus or change existing assessment arrangements.
 
 ## References for the practical
 
